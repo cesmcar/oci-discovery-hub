@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OCI Discovery Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/outputs/oci-discovery/oracle-logo/Oracle%20logo.png" alt="Oracle" />
+        <div>
+          <h1>OCI Discovery Hub</h1>
+          <p>Captura unificada para discovery OCI y criterios de exito POC/P2P.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="saveBtn" class="btn primary" type="button">Guardar</button>
+        <button id="exportJsonBtn" class="btn" type="button">Exportar JSON</button>
+        <button id="clearBtn" class="btn subtle" type="button">Limpiar</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <nav class="sidebar" aria-label="Secciones">
+        <button class="nav-item active" data-view="dashboard" type="button">Inicio</button>
+        <button class="nav-item" data-view="corporate" type="button">Cliente</button>
+        <button class="nav-item" data-view="discovery" type="button">Discovery OCI</button>
+        <button class="nav-item" data-view="services" type="button">Servicios y sizing</button>
+        <button class="nav-item" data-view="success" type="button">Criterios POC/P2P</button>
+        <button class="nav-item" data-view="tests" type="button">Casos y evidencias</button>
+        <button class="nav-item" data-view="downloads" type="button">Plantillas Excel</button>
+      </nav>
+
+      <section class="content">
+        <section class="view active" id="dashboard">
+          <div class="section-title">
+            <span>Inicio</span>
+            <h2>Un solo punto de captura para workshops OCI</h2>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Aplicaciones</span>
+              <strong id="metricApps">0</strong>
+            </div>
+            <div class="metric">
+              <span>Workloads</span>
+              <strong id="metricServices">0</strong>
+            </div>
+            <div class="metric">
+              <span>Criterios</span>
+              <strong id="metricCriteria">0</strong>
+            </div>
+            <div class="metric">
+              <span>Casos</span>
+              <strong id="metricTests">0</strong>
+            </div>
+          </div>
+          <div class="workflow">
+            <div>
+              <span class="step">1</span>
+              <h3>Cliente</h3>
+              <p>Registra contexto corporativo, responsables, region OCI y alcance.</p>
+            </div>
+            <div>
+              <span class="step">2</span>
+              <h3>Discovery OCI</h3>
+              <p>Captura aplicaciones, criticidad, ambiente, dependencias y sizing inicial.</p>
+            </div>
+            <div>
+              <span class="step">3</span>
+              <h3>Criterios</h3>
+              <p>Define exito, metricas, evidencia, responsables y decision de cierre.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="corporate">
+          <div class="section-title">
+            <span>Cliente</span>
+            <h2>Informacion corporativa</h2>
+          </div>
+          <form class="form-grid" data-form="corporate">
+            <label>Cliente<input name="cliente" autocomplete="organization" /></label>
+            <label>Industria<input name="industria" /></label>
+            <label>Pais / region<input name="pais" /></label>
+            <label>Contacto ejecutivo<input name="contactoEjecutivo" /></label>
+            <label>Contacto tecnico<input name="contactoTecnico" /></label>
+            <label>Region OCI preferida<input name="regionOci" placeholder="us-ashburn-1, sa-saopaulo-1..." /></label>
+            <label class="wide">Objetivo de negocio<textarea name="objetivo" rows="3"></textarea></label>
+            <label class="wide">Restricciones / cumplimiento<textarea name="restricciones" rows="3"></textarea></label>
+          </form>
+        </section>
+
+        <section class="view" id="discovery">
+          <div class="section-title row">
+            <div>
+              <span>Discovery OCI</span>
+              <h2>Aplicaciones y workloads</h2>
+            </div>
+            <button class="btn primary" data-add-row="applications" type="button">Agregar aplicacion</button>
+          </div>
+          <div class="table-wrap">
+            <table data-table="applications">
+              <thead>
+                <tr>
+                  <th>Aplicacion / workload</th>
+                  <th>Unidad negocio</th>
+                  <th>Ambiente</th>
+                  <th>Criticidad</th>
+                  <th>Dueno tecnico</th>
+                  <th>RTO</th>
+                  <th>RPO</th>
+                  <th>Dependencias</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="services">
+          <div class="section-title row">
+            <div>
+              <span>Servicios y sizing</span>
+              <h2>Inventario tecnico hacia OCI</h2>
+            </div>
+            <button class="btn primary" data-add-row="services" type="button">Agregar servicio</button>
+          </div>
+          <div class="table-wrap">
+            <table data-table="services">
+              <thead>
+                <tr>
+                  <th>Servicio actual</th>
+                  <th>Categoria OCI</th>
+                  <th>Servicio OCI destino</th>
+                  <th>vCPU/OCPU</th>
+                  <th>Memoria GB</th>
+                  <th>Storage GB</th>
+                  <th>HA</th>
+                  <th>DR</th>
+                  <th>Notas</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="success">
+          <div class="section-title row">
+            <div>
+              <span>Criterios POC/P2P</span>
+              <h2>Criterios de exito medibles</h2>
+            </div>
+            <button class="btn primary" data-add-row="criteria" type="button">Agregar criterio</button>
+          </div>
+          <div class="table-wrap">
+            <table data-table="criteria">
+              <thead>
+                <tr>
+                  <th>Criterio</th>
+                  <th>Categoria</th>
+                  <th>Metrica</th>
+                  <th>Objetivo</th>
+                  <th>Evidencia</th>
+                  <th>Prioridad</th>
+                  <th>Responsable</th>
+                  <th>Resultado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="tests">
+          <div class="section-title row">
+            <div>
+              <span>Casos y evidencias</span>
+              <h2>Ejecucion de pruebas</h2>
+            </div>
+            <button class="btn primary" data-add-row="tests" type="button">Agregar caso</button>
+          </div>
+          <div class="table-wrap">
+            <table data-table="tests">
+              <thead>
+                <tr>
+                  <th>Caso</th>
+                  <th>Criterio relacionado</th>
+                  <th>Pasos</th>
+                  <th>Resultado esperado</th>
+                  <th>Evidencia</th>
+                  <th>Estado</th>
+                  <th>Notas</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="downloads">
+          <div class="section-title">
+            <span>Plantillas Excel</span>
+            <h2>Descargas y exportaciones</h2>
+          </div>
+          <div class="download-band">
+            <article>
+              <h3>Discovery y migracion OCI</h3>
+              <p>Plantilla Excel con informacion corporativa, aplicaciones, servicios, sizing, red, seguridad, operaciones y migracion.</p>
+              <a class="btn primary" href="/outputs/oci-discovery/Plantilla_Discovery_Migracion_OCI_Oracle.xlsx" download>Descargar Excel</a>
+            </article>
+            <article>
+              <h3>Criterios de exito POC/P2P</h3>
+              <p>Plantilla Excel para definir criterios, casos de prueba, metricas, evidencias, riesgos y aceptacion.</p>
+              <a class="btn primary" href="/outputs/oci-success-criteria/Plantilla_Criterios_Exito_POC_P2P_Oracle.xlsx" download>Descargar Excel</a>
+            </article>
+          </div>
+          <div class="export-panel">
+            <h3>Generar Excel con datos capturados</h3>
+            <p>Genera un workbook consolidado con cliente, aplicaciones, servicios/sizing, criterios de exito y casos de prueba.</p>
+            <div class="actions left export-actions">
+              <button class="btn primary" id="generateExcelBtn" type="button">Generar Excel diligenciado</button>
+            </div>
+          </div>
+          <div class="export-panel">
+            <h3>Exportar datos en formatos simples</h3>
+            <div class="actions left">
+              <button class="btn" data-export-csv="applications" type="button">CSV aplicaciones</button>
+              <button class="btn" data-export-csv="services" type="button">CSV servicios</button>
+              <button class="btn" data-export-csv="criteria" type="button">CSV criterios</button>
+              <button class="btn" data-export-csv="tests" type="button">CSV casos</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

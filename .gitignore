@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Local runtime output
+tmp/
+outputs/web-server.*.log
+outputs/test-*.xlsx
+outputs/test-payload.json
+
+# Generated presentations, videos, screenshots and workbooks
+outputs/*
+!outputs/.gitkeep
+
+# Oracle / OCI local credentials and wallets
+*.local.txt
+*.pem
+*.key
+*.pfx
+*.jks
+*.wallet
+Wallet_*.zip
+wallet/
+.oci/
+
+# Terraform local state, plans and private variables
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+*.tfplan
+schema.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Large downloaded installers
+tools/*.zip
+
+# Office temporary lock files
+~$*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

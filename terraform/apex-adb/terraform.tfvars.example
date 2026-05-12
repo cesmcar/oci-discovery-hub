@@ -1,0 +1,19 @@
+tenancy_ocid     = "ocid1.tenancy.oc1..REPLACE_ME"
+user_ocid        = "ocid1.user.oc1..REPLACE_ME"
+fingerprint      = "REPLACE:ME:WITH:OCI:API:KEY:FINGERPRINT"
+private_key_path = "C:/Users/your-user/.oci/oci_api_key.pem"
+region           = "us-ashburn-1"
+compartment_ocid = "ocid1.compartment.oc1..REPLACE_ME"
+
+db_name       = "OCIDHAPEX"
+display_name  = "OCI Discovery Hub APEX"
+db_workload   = "OLTP"
+compute_model = "ECPU"
+compute_count = 2
+data_storage_size_in_gb = 20
+license_model = "BRING_YOUR_OWN_LICENSE"
+is_free_tier  = false
+
+# Do not commit real passwords. Prefer:
+# $env:TF_VAR_admin_password = "YourStrongPasswordHere"
+# admin_password = "REPLACE_ME"
